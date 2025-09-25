@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ReyAir — Сайт авиабилетов</title>
+  <style>
+    :root{--accent:#0366d6;--bg:#f6f8fb;--card:#fff;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0;background:var(--bg);color:#111}
+    .container{max-width:1100px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px;animation:fadeIn 1s ease}
+    h1{margin:0;font-size:20px}
+    .card{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 6px 18px rgba(15,23,42,0.06);transition:transform 0.3s ease, box-shadow 0.3s ease}
+    .card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(15,23,42,0.12)}
+    .search{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:12px;align-items:end;animation:slideDown 0.8s ease}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input,select,button{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8;background:white;transition:all 0.25s ease}
+    button{cursor:not-allowed;background:var(--accent);color:white;border:0;opacity:0.6;transform:scale(1);transition:all 0.25s ease}
+    button:hover{transform:scale(1.05);opacity:0.8}
+    .results{margin-top:18px;display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .flights{display:flex;flex-direction:column;gap:12px}
+    .flight{display:flex;justify-content:space-between;gap:12px;padding:12px;border-radius:10px;border:1px solid #eef4ff;animation:fadeUp 0.6s ease forwards;opacity:0}
+    .flight:nth-child(1){animation-delay:0.2s}
+    .flight:nth-child(2){animation-delay:0.4s}
+    .flight:nth-child(3){animation-delay:0.6s}
+    .flight-info{display:flex;gap:12px;align-items:center}
+    .airline{width:56px;height:56px;border-radius:8px;background:#eef7ff;display:flex;align-items:center;justify-content:center;font-weight:600;transition:transform 0.3s ease}
+    .airline:hover{transform:rotate(6deg) scale(1.1)}
+    .meta{font-size:13px;color:var(--muted)}
+    .price{font-weight:700;font-size:18px;animation:pulse 2s infinite}
+    .filters .card{padding:12px}
+    .filters h3{margin:0 0 8px 0}
+    @media(max-width:900px){.search{grid-template-columns:1fr;}
+      .results{grid-template-columns:1fr}
+      .filters{order:2}
+    }
+
+    /* Анимации */
+    @keyframes fadeIn {
+      from{opacity:0;transform:translateY(-10px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    @keyframes slideDown {
+      from{opacity:0;transform:translateY(-20px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    @keyframes fadeUp {
+      from{opacity:0;transform:translateY(20px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    @keyframes pulse {
+      0%,100%{color:var(--accent)}
+      50%{color:#111}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header><h1>ReyAir: Сайт авиабилетов</h1></header>
+
+    <section class="card" style="margin-top:14px">
+      <form class="search">
+        <div>
+          <label for="from">Откуда</label>
+          <input id="from" placeholder="Казань, KZN" value="Алматы" disabled />
+        </div>
+        <div>
+          <label for="to">Куда</label>
+          <input id="to" placeholder="Москва, SVO" value="Нур-Султан" disabled />
+        </div>
+        <div>
+          <label for="depart">Туда</label>
+          <input id="depart" type="date" disabled />
+        </div>
+        <div>
+          <label for="return">Обратно (опционально)</label>
+          <input id="return" type="date" disabled />
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <label for="passengers">Пассажиры</label>
+          <select id="passengers" disabled>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+          </select>
+          <button disabled style="margin-top:6px">Найти билеты</button>
+        </div>
+      </form>
+
+      <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+        <div class="meta">Сортировать:</div>
+        <select id="sort" disabled>
+          <option>Лучшие</option>
+          <option>Цена ↑</option>
+          <option>Цена ↓</option>
+          <option>По времени в пути</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="results">
+      <div>
+        <div class="flights">
+          <div class="flight card">
+            <div class="flight-info">
+              <div class="airline">A</div>
+              <div>
+                <div><strong>Алматы → Москва</strong></div>
+                <div class="meta">08:30 — 13:10 • 4ч 20м • 0 пересадок</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">₸ 42 000</div>
+              <div style="margin-top:8px"><button disabled>Забронировать</button></div>
+            </div>
+          </div>
+
+          <div class="flight card">
+            <div class="flight-info">
+              <div class="airline">S</div>
+              <div>
+                <div><strong>Алматы → Москва</strong></div>
+                <div class="meta">06:20 — 12:00 • 5ч 40м • 1 пересадка</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">₸ 32 000</div>
+              <div style="margin-top:8px"><button disabled>Забронировать</button></div>
+            </div>
+          </div>
+
+          <div class="flight card">
+            <div class="flight-info">
+              <div class="airline">N</div>
+              <div>
+                <div><strong>Алматы → Москва</strong></div>
+                <div class="meta">23:10 — 04:50 • 5ч 40м • 1 пересадка</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">₸ 28 000</div>
+              <div style="margin-top:8px"><button disabled>Забронировать</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="filters">
+        <div class="card">
+          <h3>Фильтры</h3>
+          <div style="margin-top:8px">
+            <label>Макс. цена</label>
+            <input type="number" placeholder="Например, 50000" disabled />
+          </div>
+          <div style="margin-top:8px">
+            <label>Пересадки</label>
+            <select disabled>
+              <option>Любые</option>
+              <option>Без пересадок</option>
+              <option>1 пересадка</option>
+            </select>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button disabled>Применить</button>
+            <button disabled style="background:#e5eefc;color:var(--accent)">Сброс</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Информация</h3>
+          <p class="meta">Это ReyAir: данные имитируются локально. В реальной версии здесь должно быть подключение к API авиакомпаний или агрегаторов.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
